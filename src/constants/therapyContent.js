@@ -1,7 +1,7 @@
 export const THERAPY_CONTENT = {
   meetYourTherapist: `Meet your therapist
 
-Therapy by Nidhi
+Therapy by Kiran 
 
 Thank you for being courageous enough to take this step. Therapy can be like a mirror, helping us understand the thoughts, feelings, and behaviors we may not always see clearly. Seeking support is a powerful choice, and I invite you to complete the form below to begin your journey.
 

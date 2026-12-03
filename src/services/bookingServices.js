@@ -356,7 +356,7 @@ export async function createCashBooking(payload) {
     selectedTime,
     sessionType,
     sessionCategory: slot.sessionCategory,
-    meetYourTherapist: "Therapy by Nidhi",
+    meetYourTherapist: "Therapy by Kiran ",
     meetYourTherapistContent: THERAPY_CONTENT.meetYourTherapist,
     firstName: payload.firstName,
     lastName: payload.lastName,

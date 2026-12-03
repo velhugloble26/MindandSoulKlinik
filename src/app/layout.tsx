@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     template: "%s | Mind And Soul Klinic",
   },
   description:
-    "Mind And Soul Klinic offers individual therapy, couples therapy, and corporate wellbeing services in New Delhi, India. Begin your journey toward emotional clarity and self-understanding with therapist Kiran Khullar.",
+    "Mind And Soul Klinic offers individual therapy, couples therapy, and corporate wellbeing services in New Delhi, India. Begin your journey toward emotional clarity and self-understanding with therapist Kiran  Khullar.",
   metadataBase: new URL("https://www.mindandsoulklinic.com"),
   icons: {
     icon: [{ url: "/fevicons.webp", type: "image/webp" }],

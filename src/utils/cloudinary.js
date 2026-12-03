@@ -1,7 +1,7 @@
 import { v2 as cloudinary } from "cloudinary";
 import { Blog, Gallery } from "../schema/schema";
 
-export const CLOUDINARY_ROOT_FOLDER = "adorlifewithnidhi";
+export const CLOUDINARY_ROOT_FOLDER = "mindandsoulklinic";
 export const DEFAULT_CLOUDINARY_FOLDERS = ["blog", "gallery"];
 
 export function cloudinaryErrorDetails(error) {

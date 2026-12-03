@@ -284,7 +284,7 @@ const initialBooking = {
   selectedTime: "",
   sessionType: "",
   sessionCategory: "",
-  meetYourTherapist: "Therapy by Nidhi",
+  meetYourTherapist: "Therapy by Kiran ",
   firstName: "",
   lastName: "",
   email: "",
@@ -383,7 +383,7 @@ export default function BookSessionPage() {
     try {
       const query = new URLSearchParams({
         packageId,
-        providerId: "therapy-by-nidhi",
+        providerId: "therapy-by-Kiran ",
         timezone: BOOKING_TIMEZONE,
         days: "62",
       });
@@ -1721,7 +1721,7 @@ export default function BookSessionPage() {
                     id="therapist-introduction"
                     className="mt-1 text-headline-lg ui-heading"
                   >
-                    Therapy by Nidhi
+                    Therapy by Kiran 
                   </h3>
                 </div>
 

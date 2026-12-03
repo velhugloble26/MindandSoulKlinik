@@ -312,7 +312,7 @@ const BookingSchema = new mongoose.Schema(
     packageSessionCount: { type: Number, default: 1, min: 1 },
     providerId: {
       type: String,
-      default: "therapy-by-nidhi",
+      default: "therapy-by-Kiran ",
       trim: true,
       index: true,
     },
@@ -527,7 +527,7 @@ const UnavailableSlotSchema = new mongoose.Schema(
     endTime: { type: String, default: "", trim: true },
     providerId: {
       type: String,
-      default: "therapy-by-nidhi",
+      default: "therapy-by-Kiran ",
       trim: true,
       index: true,
     },
@@ -575,7 +575,7 @@ const AvailabilitySettingsSchema = new mongoose.Schema(
     providerId: {
       type: String,
       required: true,
-      default: "therapy-by-nidhi",
+      default: "therapy-by-Kiran ",
       trim: true,
     },
     serviceId: {
@@ -661,7 +661,7 @@ const BlockedDateSchema = new mongoose.Schema(
     providerId: {
       type: String,
       required: true,
-      default: "therapy-by-nidhi",
+      default: "therapy-by-Kiran ",
       trim: true,
     },
     serviceId: {
@@ -783,6 +783,25 @@ PageVisitSchema.pre("save", function () {
   this.updated_at = Date.now();
 });
 
+const ClientReviewSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      unique: true,
+      sparse: true,
+    },
+    stars: { type: Number, required: true, min: 1, max: 5 },
+    image: { type: String, trim: true },
+    message: { type: String, default: "", trim: true },
+    created_at: { type: Date, default: Date.now },
+    updated_at: { type: Date, default: Date.now },
+  },
+  { collection: "client_reviews" },
+);
+
 export const Contents =
   mongoose.models.Contents || mongoose.model("Contents", ContentSchema);
 export const QuickContacts =
@@ -830,3 +849,4 @@ export const SiteSession =
   mongoose.model("SiteSession", SiteSessionSchema);
 export const PageVisit =
   mongoose.models.PageVisit || mongoose.model("PageVisit", PageVisitSchema);
+export const ClientReview = mongoose.models.ClientReview || mongoose.model("ClientReview", ClientReviewSchema);

@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareQuote,
   ShieldCheck,
   Users,
   X,
@@ -28,6 +29,7 @@ const links = [
   { href: "/admin/client-report", icon: ClipboardList, label: "Client Report" },
   { href: "/admin/blogs", icon: FileText, label: "Blogs" },
   { href: "/admin/gallery", icon: ImageIcon, label: "Gallery" },
+  { href: "/admin/reviews", icon: MessageSquareQuote, label: "Reviews" },
   { href: "/admin/enquiries", icon: Inbox, label: "Enquiries" },
   { href: "/admin/access", icon: ShieldCheck, label: "Access control" },
 ] as const;

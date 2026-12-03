@@ -202,7 +202,7 @@ export default function ServicesPage() {
                   <p className="mt-3 text-xs font-medium text-[#52777b]">
                     Guided by{" "}
                     <strong className="font-semibold text-[#003044]">
-                      Therapy by Nidhi
+                      Therapy by Kiran 
                     </strong>
                   </p>
 

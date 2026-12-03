@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Phone } from "lucide-react";
+import { CalendarPlus, Mail, Phone } from "lucide-react";
 import { FaInstagram } from "react-icons/fa";
 import { PiWhatsappLogo } from "react-icons/pi";
 import { LiaYoutube } from "react-icons/lia";
@@ -39,9 +39,76 @@ const footerSocialLinks = [
   },
 ];
 
-export default function Footer() {
+type FooterProps = {
+  onAddReview?: () => void;
+};
+
+export default function Footer({ onAddReview }: FooterProps = {}) {
+  function handleAddReview() {
+    if (onAddReview) {
+      onAddReview();
+      return;
+    }
+
+    const path = window.location.pathname;
+    if (path === "/" || path === "/home") {
+      window.dispatchEvent(new CustomEvent("open-review-form"));
+    } else {
+      window.location.assign("/home#add-review");
+    }
+  }
+
   return (
-    <footer className="site-footer">
+    <>
+      <div className="design-system-page">
+        <section
+          className="surface-base border-surface border-t px-[clamp(1rem,4vw,4rem)] py-[clamp(3rem,7vw,5rem)]"
+          aria-labelledby="footer-contact-heading"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-7 text-center lg:flex-row lg:text-left"
+          >
+            <div className="max-w-2xl">
+              <p className="text-label-md uppercase tracking-[0.18em] ui-accent">
+                Contact Mind And Soul Klinic
+              </p>
+              <h2
+                id="footer-contact-heading"
+                className="text-headline-lg mt-2 ui-heading"
+              >
+                Ready to take the next step?
+              </h2>
+              <p className="mt-3 text-body-md ui-copy">
+                Connect with us for an appointment, consultation, or to ask a
+                question in a safe and confidential space.
+              </p>
+            </div>
+
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:shrink-0">
+              <Link
+                href="/book-session"
+                className="btn btn-primary inline-flex items-center justify-center gap-2"
+              >
+                <CalendarPlus size={18} aria-hidden="true" />
+                Book an Appointment
+              </Link>
+              <Link
+                href="/contact"
+                className="btn btn-outline inline-flex items-center justify-center gap-2"
+              >
+                <Mail size={18} aria-hidden="true" />
+                Contact Us
+              </Link>
+            </div>
+          </motion.div>
+        </section>
+      </div>
+
+      <footer className="site-footer">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -137,12 +204,21 @@ export default function Footer() {
               whileHover={{ y: -2 }}
               className="site-footer__booking-action"
             >
-              <Link
-                href="/my-bookings"
-                className="btn btn-primary site-footer__booking-button"
-              >
-                My Bookings
-              </Link>
+              <div className="flex w-full flex-col gap-2">
+                <Link
+                  href="/my-bookings"
+                  className="btn btn-primary site-footer__booking-button w-full"
+                >
+                  My Bookings
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleAddReview}
+                  className="btn btn-primary site-footer__booking-button w-full"
+                >
+                  Add Review
+                </button>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -154,6 +230,7 @@ export default function Footer() {
           © Mind And Soul Klinic. Because everyone deserves to be understood.
         </p>
       </div>
-    </footer>
+      </footer>
+    </>
   );
 }

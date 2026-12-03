@@ -5,7 +5,7 @@ import {
   UnavailableSlot,
 } from "../schema/schema.js";
 
-export const DEFAULT_PROVIDER_ID = "therapy-by-nidhi";
+export const DEFAULT_PROVIDER_ID = "therapy-by-Kiran ";
 export const DEFAULT_SERVICE_ID = "general-therapy";
 export const SCHEDULING_TIMEZONE = "Asia/Kolkata";
 export const STANDARD_APPOINTMENT_SLOTS = [

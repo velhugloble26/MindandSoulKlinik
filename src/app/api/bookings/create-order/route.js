@@ -112,7 +112,7 @@ export async function POST(req) {
       selectedTime: body.selectedTime,
       sessionType: body.sessionType,
       sessionCategory: slot.sessionCategory,
-      meetYourTherapist: "Therapy by Nidhi",
+      meetYourTherapist: "Therapy by Kiran ",
       meetYourTherapistContent: THERAPY_CONTENT.meetYourTherapist,
       firstName: body.firstName,
       lastName: body.lastName,

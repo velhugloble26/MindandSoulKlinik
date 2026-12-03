@@ -48,6 +48,12 @@ export const ADMIN_USERS = api("/admin/users");
 export const ADMIN_USER = (userId) =>
   api(`/admin/users/${encodeURIComponent(userId)}`);
 
+// Reviews
+export const CLIENT_REVIEWS = api("/reviews");
+export const ADMIN_REVIEWS = api("/admin/reviews");
+export const ADMIN_REVIEW = (reviewId) =>
+  api(`/admin/reviews/${encodeURIComponent(reviewId)}`);
+
 // Content
 export const CREATE_BLOGS = api("/blog/createblog");
 export const GET_ALL_BLOGS = api("/blog/getallblog");

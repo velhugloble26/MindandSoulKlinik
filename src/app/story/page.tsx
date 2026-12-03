@@ -161,8 +161,8 @@ export default function StoryPage() {
               >
                 <HoverZoomContainer className="story-editorial-media">
                   <HoverZoomImage
-                    src={KIRAN_STORY_IMG}
-                    alt="Kiran Khullar, therapist at Mind And Soul Klinic"
+                    src={Kiran _STORY_IMG}
+                    alt="Kiran  Khullar, therapist at Mind And Soul Klinic"
                     baseScale={1}
                     className="h-full w-full object-cover"
                   />

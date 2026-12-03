@@ -156,7 +156,7 @@ export default function BlogList() {
             New reflections are on their way.
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4f7276] sm:text-base">
-            Thoughtful articles and guided exercises by Therapy by Nidhi are
+            Thoughtful articles and guided exercises by Therapy by Kiran  are
             being prepared. Please return soon or book a personal consultation
             in the meantime.
           </p>

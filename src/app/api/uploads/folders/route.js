@@ -16,7 +16,7 @@ export async function GET(req) {
     const auth = await requireAdmin(req);
     if (auth.error) return auth.error;
     return apiResponse.success("Cloudinary folders fetched.", {
-      root: "adorlifewithnidhi",
+      root: "adorlifewithKiran ",
       folders: await listCloudinaryFolders(),
     });
   } catch (error) {
