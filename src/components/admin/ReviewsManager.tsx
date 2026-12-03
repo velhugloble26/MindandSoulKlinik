@@ -28,6 +28,7 @@ import {
   requestApi,
   SearchBar,
 } from "./AdminUI";
+import Image from "next/image";
 
 type Review = {
   _id: string;
@@ -420,7 +421,7 @@ export default function ReviewsManager() {
               {draft.image ? (
                 <div className="mt-2 flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-3 sm:flex-row sm:items-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={draft.image}
                     alt="Review photo preview"
                     className="h-24 w-full rounded-lg object-cover sm:w-28"
