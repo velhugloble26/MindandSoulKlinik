@@ -1,0 +1,4 @@
+Contact: mailto:mindsoulklinic@gmail.com
+Expires: 2027-12-03T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://www.mindandsoulklinic.com/.well-known/security.txt

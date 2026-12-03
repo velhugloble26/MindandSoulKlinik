@@ -1,0 +1,12 @@
+/* TEAM */
+Therapist and klinik owner: Kiran Khullar
+Organization: Mind And Soul Klinic
+Location: New Delhi, India
+Contact: mindsoulklinic@gmail.com
+
+/* SITE */
+Last update: 2026/12
+Language: English
+Standards: HTML5, CSS3
+Software: Next.js, React
+Site: https://www.mindandsoulklinic.com/
