@@ -2231,7 +2231,7 @@ export default function BookSessionPage() {
                         Pay in person / manual booking
                       </div>
                     </button>
-                    <button
+                    {/* <button
                       type="button"
                       className={`rounded-2xl border p-5 text-left transition-all ${
                         booking.paymentMethod === "online"
@@ -2246,7 +2246,7 @@ export default function BookSessionPage() {
                       <div className="mt-2 text-body-lg text-slate-600">
                         Secure Razorpay checkout
                       </div>
-                    </button>
+                    </button> */}
                   </div>
                 </>
               )}
