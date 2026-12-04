@@ -102,7 +102,7 @@ export default function RootLayout({
         <InitialLogoLoader />
         <SmoothScrollProvider>
           {children}
-          {/* <EnquiryModal /> */}
+          <EnquiryModal />
           <Footer />
           <FloatingContactActions />
           <YouTubeShortsPlayer />

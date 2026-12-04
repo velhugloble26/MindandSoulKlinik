@@ -4,6 +4,7 @@ import { CREATE_QUOTE_CONTACTS } from "@/utils/api";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 
 const initialForm = {
   name: "",
@@ -16,8 +17,35 @@ const initialForm = {
 type FormState = typeof initialForm;
 type FormErrors = Partial<Record<keyof FormState | "submit", string>>;
 
+let activeModalCount = 0;
+let previousOverflow: { body: string; root: string } | null = null;
+
+function lockPageScroll(lenis: ReturnType<typeof useLenis>) {
+  if (activeModalCount === 0) {
+    previousOverflow = {
+      body: document.body.style.overflow,
+      root: document.documentElement.style.overflow,
+    };
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    lenis?.stop();
+  }
+  activeModalCount += 1;
+
+  return () => {
+    activeModalCount -= 1;
+    if (activeModalCount === 0 && previousOverflow) {
+      document.body.style.overflow = previousOverflow.body;
+      document.documentElement.style.overflow = previousOverflow.root;
+      previousOverflow = null;
+      lenis?.start();
+    }
+  };
+}
+
 export default function EnquiryModal() {
   const pathname = usePathname();
+  const lenis = useLenis();
   const [open, setOpen] = useState(() => !pathname.startsWith("/admin"));
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -27,14 +55,16 @@ export default function EnquiryModal() {
 
   useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    return lockPageScroll(lenis);
+  }, [open, lenis]);
+
+  useEffect(() => {
+    if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !loading) setOpen(false);
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [open, loading]);
@@ -104,7 +134,7 @@ export default function EnquiryModal() {
   if (!open || pathname.startsWith("/admin")) return null;
   return (
     <div
-      className="fixed inset-0 z-[100] grid place-items-center bg-[#001e2d]/55 p-3 sm:p-6"
+      className="enquiry-modal-backdrop fixed inset-0 z-[100] grid place-items-center p-3 sm:p-6"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !loading) setOpen(false);
@@ -114,13 +144,13 @@ export default function EnquiryModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="enquiry-modal-title"
-        className="surface-base relative max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 p-5 shadow-2xl sm:p-8"
+        className="enquiry-modal-panel surface-base relative max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 p-5 shadow-2xl sm:p-8"
       >
         <button
           type="button"
           onClick={() => setOpen(false)}
           disabled={loading}
-          className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-[#003044] transition hover:bg-[#e9f2f5] disabled:opacity-50"
+          className="enquiry-modal-close absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border transition disabled:opacity-50"
           aria-label="Close enquiry form"
         >
           <span className="material-symbols-outlined">close</span>

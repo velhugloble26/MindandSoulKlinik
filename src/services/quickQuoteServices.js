@@ -1,4 +1,5 @@
 import { QuickContacts } from "../schema/schema";
+import emailServices from "../utils/common/emailServices";
 
 class QuickQuoteService {
   async createQuickQuote({
@@ -12,7 +13,7 @@ class QuickQuoteService {
   }) {
     const selectedOption = service || preferredSession || "Not specified";
 
-    return QuickContacts.create({
+    const record = await QuickContacts.create({
       name,
       email,
       phone,
@@ -21,6 +22,17 @@ class QuickQuoteService {
       preferredFormat: preferredFormat || "",
       message,
     });
+
+    await Promise.all([
+      emailServices.sendEnquiryAlert(record).catch((error) => {
+        console.error("QUICK_QUOTE_ALERT_EMAIL_ERROR:", error);
+      }),
+      emailServices.sendEnquiryAcknowledgement(record).catch((error) => {
+        console.error("QUICK_QUOTE_ACK_EMAIL_ERROR:", error);
+      }),
+    ]);
+
+    return record;
   }
 
   async getAllQuickQuotes({ page = 1, limit = 20, search } = {}) {

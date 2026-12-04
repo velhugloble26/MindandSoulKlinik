@@ -964,7 +964,7 @@ export default function BookSessionPage() {
     <>
       <Navbar />
 
-      <main className="mx-auto max-w-[1680px] px-[clamp(1rem,4vw,3.5rem)] py-8 md:py-12">
+      <main className="booking-page mx-auto max-w-[1680px] px-[clamp(1rem,4vw,3.5rem)] py-8 md:py-12">
         <MotionReveal>
           {/* Editorial Header */}
           <div className="mb-8 flex flex-col gap-4 border-b border-[#dce8e7] pb-7 lg:flex-row lg:items-end lg:justify-between">
@@ -1707,7 +1707,7 @@ export default function BookSessionPage() {
 
           {/* STEP 2: Booking Form */}
           {currentStep === 2 && (
-            <div className="mx-auto max-w-[1040px] rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_40px_rgba(0,48,68,0.05)] md:p-8">
+            <div className="booking-form-panel rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_40px_rgba(0,48,68,0.05)] md:p-8">
               <h2 className="text-headline-lg mb-6 ui-heading">Booking Form</h2>
               <MotionSection
                 className="mb-8 rounded-xl border border-slate-200 bg-[#f8fbfb] p-5 md:p-6"

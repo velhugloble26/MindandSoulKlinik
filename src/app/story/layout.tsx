@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Story",
+  title: "What Gave Birth to M.A.S.K.?",
   description:
-    "Meet Kiran Khullar, counselling psychologist and psychotherapist at Mind And Soul Klinic. Learn her philosophy, values, and approach to therapy.",
+    "Read Kiran Khullar's story of life, learning and self-discovery, and how Mind And Soul Klinic (M.A.S.K.) came into being.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -1,4 +1,9 @@
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL &&
+  !process.env.NEXT_PUBLIC_API_URL.includes("localhost")
+    ? process.env.NEXT_PUBLIC_API_URL
+    : "/api"
+).replace(/\/$/, "");
 const api = (path) => `${API_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 // Authentication

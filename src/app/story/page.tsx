@@ -1,4 +1,3 @@
-
 "use client";
 
 import Navbar from "@/components/Navbar";
@@ -9,9 +8,9 @@ import {
   HoverZoomImage,
 } from "@/components/ui/Motion";
 
-const KIRAN_STORY_IMG = "https://images.openai.com/static-rsc-4/lIAAoGrkw4V8F3o2isuI-CghOzPRd6MaYRV-PUdSw_jrb3HAB-TLvqOqiBvFb0rDafrD_UfBeyl9d_Cx94TtZt0fM_WkABzH0zON9Q_u2nRYzgM4ytH7S0rrLCTOVMs2YRRfQZQ2iw9e_xhM5X8MxptR8z0XFIEaM5I93L-bFzAUUM42YNt1poqR8MuP1zGG?purpose=fullsize";
+const KIRAN_STORY_IMG =
+  "https://images.openai.com/static-rsc-4/lIAAoGrkw4V8F3o2isuI-CghOzPRd6MaYRV-PUdSw_jrb3HAB-TLvqOqiBvFb0rDafrD_UfBeyl9d_Cx94TtZt0fM_WkABzH0zON9Q_u2nRYzgM4ytH7S0rrLCTOVMs2YRRfQZQ2iw9e_xhM5X8MxptR8z0XFIEaM5I93L-bFzAUUM42YNt1poqR8MuP1zGG?purpose=fullsize";
 
-// EXISTING IMAGES – UNCHANGED
 const understanding_people =
   "https://images.openai.com/static-rsc-4/CenUEEOEJxWWcAf0ITBOc1dpqZvfBlavf4HH7wNWxGqMACKUJztqVSDeaX-KOtp3FmszRYXpJ_LtaIpbIY_hjtJr-aGk_rvsMKZyzryYPS4OmYCLGNzVjV25-FCIhv27E4qJsl-ANGy7uWbZVGVn4O_PbUe-eaCSxGvz9IDkzwg?purpose=inline";
 
@@ -24,120 +23,60 @@ const therapy_should_fit_person =
 const beginConversationImage =
   "https://images.openai.com/static-rsc-4/J-sYuNLTBkw9P2Eu87Ejjw70CUjIvfoqvzX0ijhUQlpYFrR1b4dtjUccvhiS1d88F4BUaWJbiVWbdGZmZg-8fd21xnehvlpjoOTN21PT2Wg_iJ-RdbAnI9-S7M8gMrnt6shBimMgF00HYinnnZTDa9pHDLyP2BAmzSmK1ZMRUlqOuXnG8O5GVS2efSXGd9n6?purpose=fullsize";
 
-// VALUES
-const values = [
-  {
-    num: "01",
-    title: "Empathy & Compassion",
-    body: "Every person deserves to be heard with warmth, patience and respect. I believe in creating a space where you can express yourself without fear of judgement.",
-    wide: false,
-  },
-  {
-    num: "02",
-    title: "Respect for Individual Journeys",
-    body: "Every individual has a unique story, experiences and needs. There is no universal timeline for healing or a single definition of personal growth.",
-    wide: false,
-  },
-  {
-    num: "03",
-    title: "Continuous Learning",
-    body: "Psychology continues to evolve. So do I. I remain committed to learning, reflecting and growing as a therapist to provide thoughtful and responsible support.",
-    wide: false,
-  },
-  {
-    num: "04",
-    title: "Independence, Not Dependence",
-    body: "Therapy should help you develop self-awareness, confidence and the ability to understand and navigate your life with greater independence.",
-    wide: true,
-    icon: "flight_takeoff",
-  },
-  {
-    num: "05",
-    title: "Understanding Before Change",
-    body: "Meaningful change begins when we understand the experiences, beliefs and patterns that influence the way we think, feel and respond.",
-    wide: false,
-  },
-];
-
-// QUALIFICATIONS
-const qualifications = [
-  {
-    label: "Qualifications",
-    value: "MA Psychology (Counselling)",
-  },
-  {
-    label: "Certifications",
-    value:
-      "Diploma in Cognitive Hypnotic Psychotherapy, Advanced NLP Master Practitioner, Certificate in Relationship Coach Training Programme",
-  },
-  {
-    label: "Experience",
-    value:
-      "Experience in supporting individuals through emotional, behavioural and relationship-related concerns.",
-  },
-  {
-    label: "Areas of Work",
-    tags: [
-      "Therapy",
-      "Workshops",
-      "Speaking",
-      "Corporate Wellbeing",
-      "Schools & Colleges",
-    ],
-  },
-];
-
 export default function StoryPage() {
   return (
     <>
       <Navbar />
 
       <main className="design-system-page">
-
-        {/* 01 – MY STORY / HERO */}
-
         <Reveal className="section-pad py-section story-editorial-section">
           <div className="max-w-375 mx-auto w-full">
             <div className="story-editorial-card">
               <div className="story-editorial-content">
-
                 <Reveal>
+                  <p className="story-editorial-eyebrow">
+                    Her Story, In Her Own Words
+                  </p>
                   <h1 className="story-editorial-title">
-                    "Before I became a therapist, I was always curious about people."
+                    What Gave Birth to M.A.S.K.?
                   </h1>
                 </Reveal>
 
                 <Reveal className="story-editorial-copy">
-                  <Reveal>
-                    <p>What makes us think the way we do?</p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      Why do some experiences stay with us long after they have passed?
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      Why do we sometimes repeat patterns we consciously want to change?
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      And why can two people experience the same situation so differently?
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      My curiosity about human behaviour gradually became more
-                      than an interest. It became a journey towards understanding
-                      people, their emotions, experiences and the patterns that
-                      shape their lives.
-                    </p>
-                  </Reveal>
+                  <p>
+                    M.A.S.K. was not born out of a business idea. It was born
+                    out of life experiences, personal challenges,
+                    self-discovery and a growing desire to make a difference
+                    in people&apos;s lives.
+                  </p>
+                  <blockquote className="story-understanding-quote italic">
+                    Sometimes, the journey to helping others begins with
+                    learning to understand and heal ourselves.
+                  </blockquote>
+                  <p>
+                    I didn&apos;t always work as a therapist. In fact, my journey
+                    into the world of mental health took a rather different
+                    route.
+                  </p>
+                  <p>
+                    I began my academic journey with a Bachelor of Fine Arts
+                    from Delhi College of Art, University of Delhi. Soon after,
+                    I stepped into the export industry, where I spent nearly 30
+                    years of my life. What started as a job eventually evolved
+                    into running my own business.
+                  </p>
+                  <p>
+                    Along the way, I got married, became a mother to two
+                    wonderful children and experienced the many roles and
+                    responsibilities that life brings with it.
+                  </p>
+                  <p>
+                    Like most people, my journey was a mixture of beautiful
+                    moments, unexpected challenges, personal struggles and
+                    important life lessons. Marriage, motherhood, family
+                    relationships, changing environments and the everyday
+                    demands of life taught me things that no textbook could.
+                  </p>
                 </Reveal>
 
                 <Reveal delay={0.55}>
@@ -145,13 +84,11 @@ export default function StoryPage() {
                     <Link href="/conversation" className="btn btn-primary">
                       Begin a Conversation
                     </Link>
-
                     <Link href="/book-session" className="btn btn-primary">
                       Book a Session
                     </Link>
                   </div>
                 </Reveal>
-
               </div>
 
               <Reveal
@@ -162,7 +99,7 @@ export default function StoryPage() {
                 <HoverZoomContainer className="story-editorial-media">
                   <HoverZoomImage
                     src={KIRAN_STORY_IMG}
-                    alt="Kiran  Khullar, therapist at Mind And Soul Klinic"
+                    alt="Kiran Khullar, therapist at Mind And Soul Klinic"
                     baseScale={1}
                     className="h-full w-full object-cover"
                   />
@@ -172,56 +109,46 @@ export default function StoryPage() {
           </div>
         </Reveal>
 
-
-        {/* 02 – UNDERSTANDING PEOPLE */}
-
         <Reveal className="section-pad py-section story-understanding-section">
           <div className="max-w-375 mx-auto w-full">
             <div className="story-understanding-card">
               <div className="story-understanding-content">
-
                 <Reveal>
                   <h2 className="story-understanding-title">
-                    I believe people are rarely as simple as their problems make them appear.
+                    A New Chapter in Psychology
                   </h2>
                 </Reveal>
 
                 <Reveal className="story-understanding-copy">
-                  <Reveal>
-                    <p>
-                      Over the years, I have come to understand that people
-                      often see themselves through the difficulties they
-                      experience. They may describe themselves as too anxious,
-                      too emotional, too sensitive, too dependent or too angry.
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      But when we begin exploring their stories, we often
-                      discover that their thoughts, emotions and behaviours
-                      have a context. Their patterns have a history, and their
-                      reactions may have meaning rooted in past experiences.
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      Beneath what someone is struggling with is a person
-                      trying to cope with experiences, expectations and
-                      emotions they may have carried for a long time.
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <blockquote
-                      className="story-understanding-quote italic"
-                    >
-                      I began seeing therapy not as a process of fixing what
-                      was wrong, but as a process of understanding what was
-                      there.
-                    </blockquote>
-                  </Reveal>
+                  <p>
+                    Somewhere along the way, I began to question myself and
+                    struggled with my own confidence. This led me to enrol in
+                    a course in Soft Skills Training and Image Management.
+                    Little did I know that this decision would open an entirely
+                    new chapter in my life.
+                  </p>
+                  <p>
+                    It was during this course that someone suggested I explore
+                    psychology. The suggestion stayed with me, and I decided
+                    to pursue a Master&apos;s degree in Psychology from Indira
+                    Gandhi National Open University (IGNOU).
+                  </p>
+                  <p>
+                    Psychology had always interested me, particularly the
+                    emotional world of teenagers and the often-unspoken gap
+                    between parents and their children. I wanted to understand
+                    what goes on in a young person&apos;s mind, why communication
+                    breaks down within families, and how we could build
+                    healthier relationships.
+                  </p>
+                  <p>
+                    During the second year of my studies, I had the opportunity
+                    to intern under a psychologist. This was my first real
+                    exposure to counselling and hypnotherapy. It was an
+                    experience that made me realise that there was so much more
+                    to understanding human behaviour than what we see on the
+                    surface.
+                  </p>
                 </Reveal>
               </div>
 
@@ -233,7 +160,7 @@ export default function StoryPage() {
                 <HoverZoomContainer className="story-understanding-media">
                   <HoverZoomImage
                     src={understanding_people}
-                    alt="Understanding people and their stories"
+                    alt="Kiran's journey from life experience to psychology"
                     className="h-full w-full object-cover"
                     baseScale={1}
                   />
@@ -243,53 +170,40 @@ export default function StoryPage() {
           </div>
         </Reveal>
 
-
-        {/* 03 – EMPATHY AND UNDERSTANDING */}
-
         <Reveal className="section-pad py-section story-editorial-section">
           <div className="max-w-375 mx-auto w-full">
             <div className="story-editorial-card story-editorial-card--image-left">
               <div className="story-editorial-content">
-
                 <Reveal>
                   <h2 className="story-editorial-title">
-                    Everyone deserves to be understood.
+                    Understanding Myself Before Helping Others
                   </h2>
                 </Reveal>
 
                 <Reveal className="story-editorial-copy">
-                  <Reveal>
-                    <p>
-                      Not just heard. Not simply advised. Not immediately
-                      analysed.{" "}
-                      <strong className="ui-heading">Understood.</strong>
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      Sometimes, what people need most is a space where they
-                      can speak openly without having to explain, justify or
-                      defend everything they feel.
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p>
-                      I believe in looking beyond what is visible on the
-                      surface and becoming curious about what someone feels,
-                      fears, protects, hopes for and may not yet have the
-                      words to express.
-                    </p>
-                  </Reveal>
-
-                  <Reveal>
-                    <p className="pt-4 font-medium ui-heading">
-                      That is where I believe meaningful therapy begins.
-                    </p>
-                  </Reveal>
+                  <p>
+                    Perhaps one of the most important lessons came when I
+                    realised that before helping others, I needed to understand
+                    and work on myself.
+                  </p>
+                  <p>
+                    I began my own journey of counselling and hypnotherapy.
+                    Working through deeply rooted patterns, emotions and beliefs
+                    helped me understand how much of what we experience in the
+                    present can be connected to things we may have carried
+                    within us for years.
+                  </p>
+                  <p>
+                    It changed the way I looked at healing. I began to appreciate
+                    that sometimes people don&apos;t need to be told what to do;
+                    they need a safe space where they can be heard, understood
+                    and supported as they find their own way forward.
+                  </p>
+                  <blockquote className="story-understanding-quote italic">
+                    Sometimes, the journey to helping others begins with
+                    learning to understand and heal ourselves.
+                  </blockquote>
                 </Reveal>
-
               </div>
 
               <Reveal
@@ -300,132 +214,112 @@ export default function StoryPage() {
                 <HoverZoomContainer className="story-editorial-media">
                   <HoverZoomImage
                     src={everyone_deserves}
-                    alt="Everyone deserves to be understood"
+                    alt="A safe space for understanding and healing"
                     className="h-full w-full object-cover object-center"
                     baseScale={1.03}
                   />
                 </HoverZoomContainer>
               </Reveal>
-
             </div>
           </div>
         </Reveal>
-
-
-        {/* 04 – MY THERAPEUTIC PHILOSOPHY */}
 
         <Reveal className="section-pad py-section story-editorial-section">
           <div className="max-w-375 mx-auto w-full">
             <div className="story-editorial-card">
+              <Reveal
+                direction="right"
+                className="story-editorial-image-column"
+              >
+                <div className="story-editorial-media">
+                  <HoverZoomContainer className="absolute inset-0 h-full w-full overflow-hidden">
+                    <HoverZoomImage
+                      src={therapy_should_fit_person}
+                      alt="The therapeutic journey that gave birth to M.A.S.K."
+                      className="h-full w-full object-cover"
+                      baseScale={1.05}
+                    />
+                  </HoverZoomContainer>
+                </div>
+              </Reveal>
 
-            <Reveal
-              direction="right"
-              className="story-editorial-image-column"
-            >
-              <div className="story-editorial-media">
-                <HoverZoomContainer className="absolute inset-0 h-full w-full overflow-hidden">
-                  <HoverZoomImage
-                    src={therapy_should_fit_person}
-                    alt="Therapy should fit the person"
-                    className="h-full w-full object-cover"
-                    baseScale={1.05}
-                  />
-
-                </HoverZoomContainer>
-              </div>
-            </Reveal>
-
-            <Reveal
-              className="story-editorial-content story-editorial-copy"
-            >
-
-              <Reveal>
+              <Reveal className="story-editorial-content story-editorial-copy">
                 <h2 className="story-editorial-title">
-                  I don't believe there is a single formula for a human being.
+                  From an Interest to a Calling
                 </h2>
-              </Reveal>
-
-              <Reveal>
                 <p>
-                  Every person who enters therapy brings a different history,
-                  personality, relationships and way of making sense of life.
-                  What works for one individual may not necessarily work for
-                  another.
+                  When the COVID-19 pandemic brought the world to a standstill,
+                  I chose to use that time to deepen my learning. I enrolled
+                  in and completed various courses in different therapeutic
+                  approaches, gradually building my knowledge and practical
+                  skills in psychological counselling.
                 </p>
-              </Reveal>
-
-              <Reveal>
                 <p>
-                  My approach is individualised and draws upon appropriate
-                  psychological and therapeutic methods according to the
-                  person's concerns, needs and goals.
+                  Over time, what began as an interest became a calling.
                 </p>
-              </Reveal>
-
-              <Reveal>
                 <p>
-                  Our work may involve exploring thoughts, emotions,
-                  behavioural responses, relationships, beliefs and past
-                  experiences, depending on what brings someone to therapy.
+                  My years of life experience, combined with academic learning,
+                  professional training and my own personal journey, shaped
+                  the way I wanted to work with people. I wanted to create a
+                  space where individuals could explore their emotions,
+                  understand their patterns, work through their challenges and
+                  reconnect with themselves without fear of judgement.
                 </p>
-              </Reveal>
-
-              <Reveal>
                 <p className="font-medium ui-heading">
-                  But the approach always begins with the person, not the
-                  technique.
+                  And that is how Mind And Soul Klinic (M.A.S.K.) came into
+                  being.
                 </p>
               </Reveal>
-
-            </Reveal>
-
             </div>
           </div>
         </Reveal>
-        
-
-        {/* 07 – CLOSING CTA */}
 
         <Reveal className="section-pad py-section story-editorial-section">
           <div className="max-w-375 mx-auto w-full">
             <div className="story-editorial-card story-editorial-card--image-left">
               <div className="story-editorial-content">
-
                 <Reveal>
                   <h2 className="story-editorial-title">
-                    You don't have to have everything figured out.
+                    M.A.S.K. Today
                   </h2>
                 </Reveal>
 
-                <Reveal delay={0.5}>
+                <Reveal delay={0.5} className="story-editorial-copy">
                   <p>
-                    A first conversation doesn't have to be a commitment to
-                    a long therapeutic journey. It can simply be a beginning.
-                    A chance to talk, understand what is happening and explore
-                    whether this feels like the right space for you.
+                    M.A.S.K. represents more than a name or a place where
+                    therapy happens. It represents my belief that every
+                    individual has a story, every struggle deserves to be
+                    heard, and every person deserves an opportunity to
+                    understand themselves better and move towards a healthier,
+                    more fulfilling life.
+                  </p>
+                  <p>
+                    Today, through M.A.S.K., I work with individuals navigating
+                    anxiety, depression, relationship difficulties, emotional
+                    struggles and the many challenges that life can bring.
+                  </p>
+                  <p>
+                    My journey has taught me that healing is not about becoming
+                    someone else. It is about understanding who you are, making
+                    peace with your experiences and discovering the strength to
+                    move forward.
+                  </p>
+                  <p className="font-medium ui-heading">
+                    M.A.S.K. was born from my own journey of self-discovery,
+                    and today it is my way of helping others begin theirs.
                   </p>
                 </Reveal>
 
                 <Reveal delay={0.55}>
                   <div className="story-hero-actions">
-
                     <Link href="/conversation" className="btn btn-primary">
                       Begin a Conversation
                     </Link>
-
                     <Link href="/book-session" className="btn btn-primary">
                       Book a Session
                     </Link>
-
                   </div>
                 </Reveal>
-
-                <Reveal delay={0.4}>
-                  <p className="story-editorial-note italic">
-                    Whenever you're ready, we'll begin wherever you are.
-                  </p>
-                </Reveal>
-
               </div>
 
               <Reveal
@@ -434,21 +328,17 @@ export default function StoryPage() {
                 className="story-editorial-image-column"
               >
                 <HoverZoomContainer className="story-editorial-media">
-
                   <HoverZoomImage
                     src={beginConversationImage}
-                    alt="Begin a conversation"
+                    alt="Begin a conversation with Mind And Soul Klinic"
                     className="h-full w-full object-cover"
                     baseScale={1.05}
                   />
-
                 </HoverZoomContainer>
               </Reveal>
-
             </div>
           </div>
         </Reveal>
-
       </main>
     </>
   );

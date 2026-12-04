@@ -1,14 +1,26 @@
 import { Contents } from "../schema/schema";
+import emailServices from "../utils/common/emailServices";
 
 class ContactService {
   async createContact({ name, email, phone, subject, message }) {
-    return Contents.create({
+    const record = await Contents.create({
       name,
       email,
       phone,
       selectedOption: subject,
       message,
     });
+
+    await Promise.all([
+      emailServices.sendEnquiryAlert(record).catch((error) => {
+        console.error("CONTACT_ALERT_EMAIL_ERROR:", error);
+      }),
+      emailServices.sendEnquiryAcknowledgement(record).catch((error) => {
+        console.error("CONTACT_ACK_EMAIL_ERROR:", error);
+      }),
+    ]);
+
+    return record;
   }
 
   async getAllContacts({ page = 1, limit = 20, search } = {}) {

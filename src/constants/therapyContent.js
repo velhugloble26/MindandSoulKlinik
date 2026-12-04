@@ -22,7 +22,7 @@ Get in touch
 
 E-339, Greater Kailash-1, Block E, Greater Kailash I, Greater Kailash, New Delhi, Delhi 110048
 mindandsoulklinic@gmail.com
-Call/WhatsApp: +91 73044 90951`,
+Call/WhatsApp: +91 98113 78979`,
   informedConsent: `Informed Consent
 
 By participating in therapy sessions, I acknowledge and agree to the following terms:

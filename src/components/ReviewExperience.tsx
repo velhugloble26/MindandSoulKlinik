@@ -619,7 +619,7 @@ export default function ReviewExperience() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="review-form-heading"
-            className="surface-lowest my-auto max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-surface p-5 shadow-2xl sm:p-8"
+            className="surface-lowest my-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-surface p-5 shadow-2xl sm:p-8"
           >
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
@@ -647,7 +647,10 @@ export default function ReviewExperience() {
                 <span className="material-symbols-outlined">close</span>
               </button>
             </div>
-            <form className="space-y-4" onSubmit={submitReview}>
+            <form
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+              onSubmit={submitReview}
+            >
               <label className="block text-sm font-medium ui-heading">
                 Name *
                 <input
@@ -736,7 +739,7 @@ export default function ReviewExperience() {
                   })}
                 </div>
               </fieldset>
-              <div>
+              <div className="min-w-0">
                 <span className="text-sm font-medium ui-heading">
                   Photo (optional)
                 </span>
@@ -872,7 +875,7 @@ export default function ReviewExperience() {
                   </div>
                 )}
               </div>
-              <label className="block text-sm font-medium ui-heading">
+              <label className="block text-sm font-medium ui-heading sm:col-span-2">
                 Your review
                 <textarea
                   maxLength={2000}
@@ -886,7 +889,7 @@ export default function ReviewExperience() {
               </label>
               {submitSuccess && (
                 <p
-                  className="card card-assessment text-sm ui-copy"
+                  className="card card-assessment text-sm ui-copy sm:col-span-2"
                   role="status"
                 >
                   {submitSuccess}
@@ -894,13 +897,13 @@ export default function ReviewExperience() {
               )}
               {submitError && (
                 <p
-                  className="form-error"
+                  className="form-error sm:col-span-2"
                   role="alert"
                 >
                   {submitError}
                 </p>
               )}
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex justify-end gap-3 pt-2 sm:col-span-2">
                 <button
                   type="button"
                   className="btn btn-outline"

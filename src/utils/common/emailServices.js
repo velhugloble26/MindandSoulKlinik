@@ -2,16 +2,30 @@ import nodemailer from "nodemailer";
 
 const requiredEnv = [
   "SMTP_HOST",
-  "SMTP_PORT",
   "SMTP_USER",
   "SMTP_PASS",
-  "BOOKING_ALERT_EMAIL",
 ];
 
 for (const key of requiredEnv) {
   if (!process.env[key]) {
     console.warn(`Missing environment variable: ${key}`);
   }
+}
+if (!process.env.BOOKING_ALERT_EMAIL?.trim() && !process.env.SMTP_FROM?.trim()) {
+  console.warn(
+    "Missing environment variable: BOOKING_ALERT_EMAIL (or SMTP_FROM fallback)",
+  );
+}
+
+function getAlertRecipient() {
+  const recipient =
+    process.env.BOOKING_ALERT_EMAIL?.trim() || process.env.SMTP_FROM?.trim();
+  if (!recipient) {
+    throw new Error(
+      "Admin notification recipient is not configured. Set BOOKING_ALERT_EMAIL or SMTP_FROM.",
+    );
+  }
+  return recipient;
 }
 
 const transporter = nodemailer.createTransport({
@@ -30,18 +44,17 @@ class EmailService {
       throw new Error("Recipient email is required");
     }
 
-    const senderOptions = [
+    const configuredFrom = [
       process.env.SMTP_FROM,
+      process.env.SMTP_USER,
       process.env.SMTP_VERIFY_EMAIL,
-    ].filter(Boolean);
-    const configuredFrom =
-      process.env.SMTP_USER ||
-      senderOptions.find(
-        (sender) =>
-          !/(your_email|your app name|example\.com|placeholder|changeme)/i.test(
-            sender,
-          ),
-      );
+    ].find(
+      (sender) =>
+        sender &&
+        !/(your_email|your app name|example\.com|placeholder|changeme)/i.test(
+          sender,
+        ),
+    );
     if (!configuredFrom) {
       throw new Error("A valid SMTP sender address is not configured.");
     }
@@ -130,6 +143,67 @@ If you did not create this account, please ignore this email.
     return this.sendEmail({ to: email, subject, text, html });
   }
 
+  async sendEnquiryAlert(enquiry) {
+    const record =
+      typeof enquiry?.toObject === "function" ? enquiry.toObject() : enquiry;
+    const escapeHtml = (value) =>
+      String(value ?? "Not provided").replace(/[&<>\"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character]);
+    const fields = [
+      ["Name", record.name],
+      ["Email", record.email],
+      ["Phone", record.phone],
+      ["Preferred session", record.preferredSession],
+      ["Preferred format", record.preferredFormat],
+      ["Selected option", record.selectedOption],
+      ["Message", record.message],
+    ];
+    const text = fields
+      .map(([label, value]) => `${label}: ${String(value || "Not provided")}`)
+      .join("\n");
+    const htmlRows = fields
+      .map(
+        ([label, value]) =>
+          `<tr><th style="padding:8px;text-align:left;vertical-align:top">${escapeHtml(label)}</th><td style="padding:8px;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(value)}</td></tr>`,
+      )
+      .join("");
+
+    return this.sendEmail({
+      to: getAlertRecipient(),
+      subject: `New M.A.S.K. enquiry from ${record.name || "a visitor"}`,
+      text,
+      html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#173f4d"><h2>New M.A.S.K. enquiry</h2><table style="border-collapse:collapse;width:100%">${htmlRows}</table></div>`,
+    });
+  }
+
+  async sendEnquiryAcknowledgement(enquiry) {
+    const record =
+      typeof enquiry?.toObject === "function" ? enquiry.toObject() : enquiry;
+    const escapeHtml = (value) =>
+      String(value ?? "").replace(/[&<>\"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character]);
+    const name = String(record.name || "there");
+    const text = `Hello ${name},\n\nThank you for contacting Mind And Soul Klinic. We have received your enquiry and will get back to you soon.\n\nMind And Soul Klinic`;
+    const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#173f4d"><h2>We received your enquiry</h2><p>Hello ${escapeHtml(name)},</p><p>Thank you for contacting Mind And Soul Klinic. We have received your enquiry and will get back to you soon.</p><p>Mind And Soul Klinic</p></div>`;
+
+    return this.sendEmail({
+      to: record.email,
+      subject: "We received your M.A.S.K. enquiry",
+      text,
+      html,
+    });
+  }
+
   async sendBookingAlert(booking) {
     const record =
       typeof booking?.toObject === "function" ? booking.toObject() : booking;
@@ -197,7 +271,7 @@ If you did not create this account, please ignore this email.
       .join("\n");
 
     return this.sendEmail({
-      to: process.env.BOOKING_ALERT_EMAIL,
+      to: getAlertRecipient(),
       subject: isCustomTimeRequest
         ? `New custom-time request: ${record.bookingId}`
         : `New booking: ${record.bookingId}`,
@@ -230,18 +304,15 @@ If you did not create this account, please ignore this email.
     const record =
       typeof booking?.toObject === "function" ? booking.toObject() : booking;
     const customerEmail = String(record.email || "").trim();
-    const alertEmail = String(process.env.BOOKING_ALERT_EMAIL || "").trim();
+    const alertEmail = getAlertRecipient();
     if (!customerEmail) {
       throw new Error("Customer email is required to send a booking reminder.");
     }
-    if (!alertEmail) {
-      throw new Error("BOOKING_ALERT_EMAIL is not configured.");
-    }
-
+    const alertAddress = alertEmail.match(/<([^>]+)>/)?.[1] || alertEmail;
     const alertRecipient =
-      customerEmail.toLowerCase() === alertEmail.toLowerCase()
+      customerEmail.toLowerCase() === alertAddress.toLowerCase()
         ? undefined
-        : alertEmail;
+        : alertAddress;
     const escapeHtml = (value) =>
       String(value ?? "").replace(/[&<>"']/g, (character) => ({
         "&": "&amp;",
@@ -317,7 +388,7 @@ If you did not create this account, please ignore this email.
       })[character]),
     );
     return this.sendEmail({
-      to: process.env.BOOKING_ALERT_EMAIL,
+      to: getAlertRecipient(),
       subject: `Payment needs review: ${record.bookingId}`,
       text,
       html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#173f4d"><h2>Razorpay payment needs review</h2>${htmlLines.map((line) => `<p>${line}</p>`).join("")}</div>`,
