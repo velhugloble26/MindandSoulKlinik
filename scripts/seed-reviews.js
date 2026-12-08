@@ -33,7 +33,7 @@ Thank you, Dr. Kiran , for always making me feel understood and supported. ‚ù§Ô∏
     name: "Siddharth Bansal",
     email: "siddharthbansal@gmail.com",
     stars: 4,
-    message: `I reached out to Dr. Kiran  Roy for counselling when I was going through a very stressful phase with my career and sleep schedule in Delhi. Constant anxiety was affecting both my focus and physical health.
+    message: `I reached out to Dr. Kiran for counselling when I was going through a very stressful phase with my career and sleep schedule in Delhi. Constant anxiety was affecting both my focus and physical health.
 
 Dr. Kiran  listened calmly and helped me break down my worries step by step. She carries such reassuring, positive energy that every session left me feeling lighter and clearer in my head.
 
@@ -81,7 +81,7 @@ Working with Kiran  helped me recognize these patterns and understand where they
     stars: 5,
     message: `A couple of months ago, I felt completely stuck emotionally and mentally exhausted by the daily rush in Delhi. Everything felt heavy and directionless.
 
-That is when I booked my first consultation with Ms. Kiran  Roy. Right after the first session, I knew her approach was genuinely thoughtful and structured. Over the past few weeks, I have rediscovered clarity, self-belief, and a much healthier outlook toward life.
+That is when I booked my first consultation with Ms. Kiran. Right after the first session, I knew her approach was genuinely thoughtful and structured. Over the past few weeks, I have rediscovered clarity, self-belief, and a much healthier outlook toward life.
 
 She is calm, compassionate, and remarkably perceptive. Truly grateful for how smoothly she guided me out of a very difficult phase.`,
   },
@@ -91,6 +91,126 @@ She is calm, compassionate, and remarkably perceptive. Truly grateful for how sm
     stars: 5,
     message: `She is truly wonderful. Her counselling approach and practical exercises helped me tremendously with anxiety. Highly recommend her to anyone looking for therapy in Delhi.`,
   },
+  {
+    name: "Shalini Saxena",
+    email: "shalini.saxena@gmail.com",
+    stars: 5,
+    message: "Kiran Mam has a compassionate and understanding approach. I appreciated having a safe space to discuss my concerns and explore ways to improve my emotional wellbeing."
+  },
+  {
+    name: "Mansi Trehan",
+    email: "mansi.trehan@gmail.com",
+    stars: 5,
+    message: "The counselling experience was thoughtful and comfortable. I found the sessions helpful in understanding my emotions and developing a healthier perspective towards everyday challenges."
+  },
+  {
+    name: "Akanksha Rao",
+    email: "akanksha.rao@gmail.com",
+    stars: 5,
+    message: "I appreciate Kiran Mam's patience and ability to listen carefully. Her approach encouraged me to reflect on my thoughts and understand certain behavioural patterns."
+  },
+  {
+    name: "Swati Bhardwaj",
+    email: "swati.bhardwaj@gmail.com",
+    stars: 5,
+    message: "I was looking for professional emotional support and appreciated the welcoming environment at Mind And Soul Klinic. The sessions gave me a better understanding of my concerns."
+  },
+  {
+    name: "Parul Khurana",
+    email: "parul.khurana@gmail.com",
+    stars: 5,
+    message: "Kiran Mam is very approachable and empathetic. I felt comfortable discussing personal challenges and appreciated her thoughtful guidance throughout the counselling process."
+  },
+  {
+    name: "Niharika Bose",
+    email: "niharika.bose@gmail.com",
+    stars: 5,
+    message: "The sessions helped me reflect on my stress, emotional reactions and personal expectations. I appreciate the practical approach and supportive atmosphere."
+  },
+  {
+    name: "Garima Thakur",
+    email: "garima.thakur@gmail.com",
+    stars: 5,
+    message: "I wanted to understand my anxiety and recurring negative thoughts. Kiran Mam helped me explore these concerns in a calm and non-judgemental environment."
+  },
+  {
+    name: "Surbhi Anand",
+    email: "surbhi.anand@gmail.com",
+    stars: 5,
+    message: "A positive experience with Mind And Soul Klinic. The counselling sessions encouraged self-awareness and helped me look at personal situations more constructively."
+  },
+  {
+    name: "Ritika Dutta",
+    email: "ritika.dutta@gmail.com",
+    stars: 5,
+    message: "I appreciate how patiently Kiran Mam understands individual concerns. Her counselling approach made it easier for me to discuss things I had difficulty expressing."
+  },
+  {
+    name: "Ayesha Siddiqui",
+    email: "ayesha.siddiqui@gmail.com",
+    stars: 5,
+    message: "I was struggling with emotional stress and wanted professional guidance. The sessions provided an opportunity to understand my feelings and work on healthier coping habits."
+  },
+  {
+    name: "Bhavna Malhotra",
+    email: "bhavna.malhotra@gmail.com",
+    stars: 5,
+    message: "Kiran Mam creates a comfortable environment where you can openly discuss your concerns. I appreciated her attentive listening and thoughtful counselling."
+  },
+  {
+    name: "Sonal Aggarwal",
+    email: "sonal.aggarwal@gmail.com",
+    stars: 5,
+    message: "The sessions helped me think more clearly about my personal challenges and relationships. I appreciate the guidance and the emphasis on understanding emotional patterns."
+  },
+  {
+    name: "Charu Bhatia",
+    email: "charu.bhatia@gmail.com",
+    stars: 5,
+    message: "I had a comfortable experience at Mind And Soul Klinic. Kiran Mam is understanding and professional, and I appreciated the space to discuss my emotional concerns."
+  },
+  {
+    name: "Prerna Kulkarni",
+    email: "prerna.kulkarni@gmail.com",
+    stars: 5,
+    message: "I found the counselling sessions useful for improving my self-awareness and understanding my reactions. Kiran Mam has a calm and supportive approach."
+  },
+  {
+    name: "Tanya Wadhwa",
+    email: "tanya.wadhwa@gmail.com",
+    stars: 5,
+    message: "I appreciated the way Kiran Mam approached my concerns with patience and empathy. The sessions encouraged me to reflect on my thoughts and personal boundaries."
+  },
+  {
+    name: "Rashmi Chandra",
+    email: "rashmi.chandra@gmail.com",
+    stars: 5,
+    message: "Finding the right counselling support matters, and I appreciated the professional environment here. The sessions helped me explore my concerns without feeling judged."
+  },
+  {
+    name: "Pallavi Desai",
+    email: "pallavi.desai@gmail.com",
+    stars: 5,
+    message: "Kiran Mam listens carefully and offers thoughtful perspectives. I appreciated the focus on understanding the reasons behind emotional challenges rather than just their symptoms."
+  },
+  {
+    name: "Srishti Yadav",
+    email: "srishti.yadav@gmail.com",
+    stars: 5,
+    message: "A welcoming and supportive counselling experience. I appreciated the opportunity to discuss my concerns and work towards better emotional understanding."
+  },
+  {
+    name: "Komal Sethi",
+    email: "komal.sethi@gmail.com",
+    stars: 5,
+    message: "I was looking for guidance with personal and relationship concerns. The sessions helped me reflect on communication, expectations and healthier ways of handling difficult situations."
+  },
+  {
+    name: "Maithili Sen",
+    email: "maithili.sen@gmail.com",
+    stars: 5,
+    message: "My experience with Kiran Mam was positive. Her empathetic listening and thoughtful approach made the counselling sessions comfortable and meaningful."
+  }
 ];
 
 async function seedReviews() {

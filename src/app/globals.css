@@ -715,6 +715,22 @@ h1, h2, h3 {
   }
 }
 
+@media (min-width: 1024px) {
+  .story-editorial-card--sticky-image {
+    overflow: visible;
+  }
+  .story-editorial-card--sticky-image > .story-editorial-image-column {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    height: min(70vh, 42rem);
+    min-height: 20rem;
+  }
+  .story-editorial-card--sticky-image .story-editorial-media {
+    border-radius: 0 12px 12px 0;
+  }
+}
+
 
 .page-hero-centered {
   text-align: center;
