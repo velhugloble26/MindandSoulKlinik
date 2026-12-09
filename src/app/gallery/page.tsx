@@ -44,7 +44,7 @@ export default async function GalleryPage() {
           body="Explore moments from conversations, workshops, community programmes, and the quiet spaces that make understanding possible."
           centered
         />
-        <section className="section-pad mx-auto w-full max-w-[1540px] pb-section">
+        <section className="section-pad mx-auto w-full max-w-[1440px] pb-section">
           {items.length === 0 ? (
             <div className="mx-auto max-w-2xl rounded-xl border border-surface bg-surface-low p-6 text-center">
               <span

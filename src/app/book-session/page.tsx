@@ -964,7 +964,7 @@ export default function BookSessionPage() {
     <>
       <Navbar />
 
-      <main className="booking-page mx-auto max-w-[1680px] px-[clamp(1rem,4vw,3.5rem)] py-8 md:py-12">
+      <main className="booking-page mx-auto max-w-[1440px] px-[clamp(1rem,4vw,3.5rem)] py-8 md:py-12">
         <MotionReveal>
           {/* Editorial Header */}
           <div className="mb-8 flex flex-col gap-4 border-b border-[#dce8e7] pb-7 lg:flex-row lg:items-end lg:justify-between">

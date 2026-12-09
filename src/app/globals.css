@@ -53,7 +53,7 @@ h1, h2, h3 {
 :focus-visible { outline: 2px solid var(--heading); outline-offset: 3px; }
 
 /* ---------- Layout ---------- */
-.container-site { width: 90%; margin-inline: auto; } /* 90% of the viewport on every page; margin-inline keeps vertical margins from utilities intact */
+.container-site { width: 90%; max-width: 90rem; margin-inline: auto; }
 .section { padding-block: 4.5rem; }
 .section-alt { background: var(--section-background); }
 @media (min-width: 1024px) { .section { padding-block: 6rem; } }

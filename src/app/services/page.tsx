@@ -117,7 +117,7 @@ export default function ServicesPage() {
           className="pointer-events-none absolute -bottom-28 right-0 h-[420px] w-[420px] rounded-full bg-[#e6dfc8]/35 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1740px] px-5 sm:px-8 lg:px-12">
+        <div className="container-site relative">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
             {/* Left Content: 7 Columns */}
             <div className="max-w-2xl text-left lg:col-span-7">

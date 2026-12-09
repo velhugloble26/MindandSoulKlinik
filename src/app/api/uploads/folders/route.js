@@ -3,6 +3,7 @@ import connectDB from "../../../../config/dbconnection";
 import apiResponse from "../../../../utils/common/apiResponse";
 import {
   cloudinaryErrorDetails,
+  CLOUDINARY_ROOT_FOLDER,
   createCloudinarySubfolderIfMissing,
   listCloudinaryFolders,
   normalizeCloudinaryFolderName,
@@ -16,7 +17,7 @@ export async function GET(req) {
     const auth = await requireAdmin(req);
     if (auth.error) return auth.error;
     return apiResponse.success("Cloudinary folders fetched.", {
-      root: "adorlifewithKiran ",
+      root: CLOUDINARY_ROOT_FOLDER,
       folders: await listCloudinaryFolders(),
     });
   } catch (error) {
