@@ -5,6 +5,7 @@ import { CREATE_QUOTE_CONTACTS } from "@/utils/api";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
+import { IoClose } from "react-icons/io5";
 
 const initialForm = {
   name: "",
@@ -153,7 +154,7 @@ export default function EnquiryModal() {
           className="enquiry-modal-close absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border transition disabled:opacity-50"
           aria-label="Close enquiry form"
         >
-          <span className="material-symbols-outlined">close</span>
+          <IoClose aria-hidden="true" />
         </button>
         <div className="mb-7 pr-12">
           <p className="text-label-md uppercase tracking-[0.18em] ui-accent">

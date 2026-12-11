@@ -66,6 +66,30 @@
 .admin-modal-backdrop {
   background: rgba(0, 48, 68, 0.45);
 }
+.blog-content-modal {
+  border-color: var(--color-outline-variant);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+.blog-content-modal > header {
+  border-color: var(--color-outline-variant);
+  background-color: var(--color-surface);
+}
+.blog-content-editor .ql-toolbar.ql-snow {
+  border-color: var(--color-outline-variant);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: var(--color-surface-container-low);
+}
+.blog-content-editor .ql-container.ql-snow {
+  min-height: 22rem;
+  border-color: var(--color-outline-variant);
+  border-radius: 0 0 0.5rem 0.5rem;
+  font-size: 1rem;
+}
+.blog-content-editor .ql-editor {
+  min-height: 22rem;
+  color: var(--color-on-surface);
+}
 .admin-shell .glass-nav {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);

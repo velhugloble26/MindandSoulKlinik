@@ -156,7 +156,7 @@ export default function ContentManager({ kind }: { kind: Kind }) {
             : "Manage the image collection using the existing gallery and upload APIs."
         }
         action={
-          <button className="btn-primary" onClick={() => setEditing("new")}>
+          <button className="btn btn-primary" onClick={() => setEditing("new")}>
             Add {config.label}
           </button>
         }
@@ -458,6 +458,7 @@ function ContentForm({
     <Modal
       title={`${item ? "Edit" : "Add"} ${config.label}`}
       onClose={closeForm}
+      className={kind === "blog" ? "blog-content-modal" : undefined}
     >
       <form onSubmit={submit} className="space-y-5">
         {error && <Notice>{error}</Notice>}
@@ -610,7 +611,7 @@ function ContentForm({
           >
             Cancel
           </button>
-          <button className="btn-primary" disabled={busy || uploading}>
+          <button className="btn btn-primary" disabled={busy || uploading}>
             {busy ? "Saving…" : "Save"}
           </button>
         </div>

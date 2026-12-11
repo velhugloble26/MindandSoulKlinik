@@ -1,6 +1,7 @@
 "use client";
 
 import type Quill from "quill";
+import "quill/dist/quill.snow.css";
 import { useEffect, useRef } from "react";
 
 export default function BlogContentEditor({

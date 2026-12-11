@@ -13,6 +13,7 @@ import {
 } from "@/utils/api";
 import { THERAPY_CONTENT } from "@/constants/therapyContent";
 import { CalendarDays } from "lucide-react";
+import { IoClose } from "react-icons/io5";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import {
@@ -575,7 +576,7 @@ function PreferredTimeReview({
           <label className="admin-label">Review note<textarea className={fieldClass} value={note} onChange={(event) => setNote(event.target.value)} maxLength={1000} /></label>
           {error && <Notice>{error}</Notice>}
           <div className="flex justify-end gap-2">
-            <button type="button" className="admin-button-secondary" onClick={onClose}>Close</button>
+            <button type="button" className="admin-button-secondary" onClick={onClose} aria-label="Close" title="Close"><IoClose aria-hidden="true" /></button>
             <button type="button" className="admin-button-secondary" disabled={busy} onClick={() => review("rejected")}>Reject</button>
             <button type="button" className="admin-button-secondary" disabled={busy} onClick={() => review("approved")}>{busy ? "Saving…" : "Approve request"}</button>
           </div>
@@ -598,7 +599,7 @@ function PreferredTimeReview({
         <p className="text-xs leading-5 text-slate-500">Approval moves the appointment to the selected slot after the shared calendar confirms it is available.</p>
         {error && <Notice>{error}</Notice>}
         <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className="admin-button-secondary" onClick={onClose}>Close</button>
+          <button type="button" className="admin-button-secondary" onClick={onClose} aria-label="Close" title="Close"><IoClose aria-hidden="true" /></button>
           <button type="button" className="admin-button-secondary" disabled={busy} onClick={() => review("rejected")}>Reject</button>
           <button type="button" className="admin-button-secondary" disabled={busy} onClick={() => review("approved")}>{busy ? "Saving…" : "Approve and schedule"}</button>
         </div>
@@ -1006,6 +1007,8 @@ function AdminCreateBooking({
             type="button"
             className="admin-button-secondary"
             onClick={onClose}
+            aria-label="Close"
+            title="Close"
           >
             Cancel
           </button>
@@ -1225,7 +1228,7 @@ function BookingPreview({
             className="admin-button-secondary"
             onClick={onClose}
           >
-            Close
+            <IoClose aria-hidden="true" />
           </button>
           <button type="button" className="btn-primary" onClick={downloadPdf}>
             Download PDF

@@ -144,10 +144,12 @@ export function Modal({
   title,
   children,
   onClose,
+  className,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
+  className?: string;
 }) {
   const lenis = useLenis();
   useEffect(() => lockPageScroll(lenis), [lenis]);
@@ -167,7 +169,8 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="surface-lowest max-h-[92vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-xl border border-surface shadow-xl"
+        data-lenis-prevent
+        className={`surface-lowest max-h-[92vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-xl border border-surface shadow-xl ${className ?? ""}`}
       >
         <header className="sticky top-0 surface-lowest z-10 flex items-center justify-between border-b border-surface p-5">
           <h2 className="text-headline-lg ui-heading">{title}</h2>

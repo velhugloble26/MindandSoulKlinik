@@ -484,13 +484,17 @@ h1, h2, h3 {
   min-height: 3.25rem;
   font-size: 1rem;
 }
-.enquiry-modal-close {
+/* .enquiry-modal-close {
   border-color: rgba(120, 149, 165, .35);
   background: var(--white);
   color: var(--heading);
-}
+} */
 .enquiry-modal-close:hover {
   background: var(--section-background);
+}
+.admin-button-secondary[aria-label="Close"]:hover {
+  background: #fbe3e3;
+  color: #b4232c;
 }
 .design-system-page .border-surface {
   border-color: rgba(161, 225, 233, .65);
@@ -1081,8 +1085,8 @@ h1, h2, h3 {
   position: fixed;
   left: 0;
   bottom: 0;
-  width: 200px;
-  height: 200px;
+  width: 50px;
+  height: 50px;
   border: 0;
   opacity: 0;
   pointer-events: none;
