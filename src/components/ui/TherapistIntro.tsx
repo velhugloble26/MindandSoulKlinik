@@ -36,7 +36,7 @@ export default function TherapistIntro() {
           <p>
             She believes in providing personalized, empathetic and warm care through a non-judgmental approach.
           </p>
-          <Link href="/about" className="btn btn-outline mt-2">Read more about Kiran</Link>
+          <Link href="/story" className="btn btn-outline mt-2">Read more about Kiran</Link>
         </Reveal>
         </div>
       </div>

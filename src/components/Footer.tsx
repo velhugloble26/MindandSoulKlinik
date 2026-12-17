@@ -8,6 +8,7 @@ import { FaInstagram } from "react-icons/fa";
 import { PiWhatsappLogo } from "react-icons/pi";
 import { LiaYoutube } from "react-icons/lia";
 import { BsFacebook } from "react-icons/bs";
+import { SITE } from "@/utils/site";
 
 const LOGO_URL = "/website_logo.avif";
 
@@ -29,12 +30,12 @@ const footerSocialLinks = [
   },
   {
     label: "Call Mind And Soul Klinic",
-    href: "tel:+919811378979",
+    href: SITE.phoneHref,
     icon: Phone,
   },
   {
     label: "Chat on WhatsApp",
-    href: "https://wa.me/919811378979",
+    href: SITE.whatsappHref,
     icon: PiWhatsappLogo,
   },
 ];
@@ -155,8 +156,23 @@ export default function Footer({ onAddReview }: FooterProps = {}) {
           </nav>
         </div>
 
-        {/* Column 2: Explore Links (2 cols) */}
+        {/* Column 2: Therapy and explore links (2 cols) */}
         <div className="site-footer__section">
+          <h4 className="site-footer__title">Therapy</h4>
+          <nav
+            className="site-footer__navigation"
+            aria-label="Therapy services"
+          >
+            <Link className="nav-link" href="/therapy">
+              All Therapy
+            </Link>
+            <Link className="nav-link" href="/therapy/individual">
+              Individual Therapy
+            </Link>
+            <Link className="nav-link" href="/therapy/couples">
+              Couples Therapy
+            </Link>
+          </nav>
           <h4 className="site-footer__title">Explore</h4>
           <nav
             className="site-footer__navigation"

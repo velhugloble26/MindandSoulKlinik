@@ -77,6 +77,7 @@ export async function generateMetadata({
     ? {
         title: blog.title,
         description: blog.excerpt,
+        alternates: { canonical: `/blog/${encodeURIComponent(slug)}` },
         openGraph: { images: [blog.image] },
       }
     : { title: "Article not found" };

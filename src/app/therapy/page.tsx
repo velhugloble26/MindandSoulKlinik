@@ -10,9 +10,10 @@ import {
 } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
-  title: "Therapy & Counselling | Mind and Soul Klinic",
+  title: "Psychotherapy Services in New Delhi",
   description:
-    "Explore therapy and counselling at Mind and Soul Klinic with Kiran Khullar, Counselling Psychologist and Cognitive Hypnotic Psychotherapist. Understand your emotions, thoughts, relationships and behavioural patterns.",
+    "Explore individual and couples therapy, relationship counselling and Cognitive Hypnotic Psychotherapy with Kiran Khullar at Mind And Soul Klinic in New Delhi.",
+  alternates: { canonical: "/therapy" },
   keywords: [
     "therapy and counselling",
     "psychotherapy",
@@ -137,6 +138,18 @@ const faqItems = [
   {
     q: "Is therapy suitable for relationship and family concerns?",
     a: "Yes. Individual therapy can help you explore communication difficulties, relationship conflicts, emotional distance, trust concerns, boundaries and recurring patterns. The focus is on understanding your experiences and developing healthier ways of relating.",
+  },
+  {
+    q: "Do you offer marriage counselling and couples therapy?",
+    a: "Mind And Soul Klinic offers couples therapy for partners who want to explore communication difficulties, trust concerns, conflict patterns or emotional distance. Visit the couples therapy page to learn more about the approach.",
+  },
+  {
+    q: "Are online and in-person therapy appointments available?",
+    a: "The booking page shows current online and clinic-only appointment options and available times. Please check the options there before booking.",
+  },
+  {
+    q: "Where can I check therapy session fees?",
+    a: "Current session and package fees are shown in the booking flow for the option you select before you confirm a payment.",
   },
   {
     q: "Can I start therapy if I am not sure what is bothering me?",

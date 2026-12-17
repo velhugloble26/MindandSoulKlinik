@@ -10,11 +10,6 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
     priority: 1,
   },
   {
-    url: `${SITE_URL}/home`,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  },
-  {
     url: `${SITE_URL}/story`,
     changeFrequency: "monthly",
     priority: 0.8,
@@ -23,6 +18,11 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
     url: `${SITE_URL}/therapy`,
     changeFrequency: "monthly",
     priority: 0.9,
+  },
+  {
+    url: `${SITE_URL}/services`,
+    changeFrequency: "monthly",
+    priority: 0.8,
   },
   {
     url: `${SITE_URL}/therapy/individual`,
@@ -60,19 +60,14 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
     priority: 0.8,
   },
   {
-    url: `${SITE_URL}/blog`,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
     url: `${SITE_URL}/book-session`,
     changeFrequency: "monthly",
     priority: 0.7,
   },
   {
-    url: `${SITE_URL}/conversation`,
-    changeFrequency: "monthly",
-    priority: 0.6,
+    url: `${SITE_URL}/blog`,
+    changeFrequency: "weekly",
+    priority: 0.8,
   },
   {
     url: `${SITE_URL}/community`,

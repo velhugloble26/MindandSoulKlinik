@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how Mind And Soul Klinic collects, uses, stores, and protects personal information when you visit our website or use our services.",
+    "Your privacy matters. Learn what information Mind And Soul Klinic collects, how we use it, and how we protect your confidentiality.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyLayout({

@@ -5,9 +5,10 @@ import LegalContentsSidebar from "@/components/ui/LegalContentsSidebar";
 // import LegalContentsSidebar from "@/components/LegalContentsSidebar";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Mind And Soul Klinic",
+  title: "Terms & Conditions",
   description:
     "Review the terms and conditions for booking and using therapy, consultation, and wellness services at Mind And Soul Klinic.",
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 const sections = [

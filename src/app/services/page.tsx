@@ -5,9 +5,10 @@ import Navbar from "@/components/Navbar";
 import { HoverZoomImage } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
-  title: "Counselling Services",
+  title: "Counselling Services: Individual & Family",
   description:
-    "Explore individual, career, family, and relationship counselling services at Mind and Soul Klinik.",
+    "Explore individual, family, relationship and career counselling services with Mind And Soul Klinic. Find service details and enquire about appointments.",
+  alternates: { canonical: "/services" },
 };
 
 const services = [

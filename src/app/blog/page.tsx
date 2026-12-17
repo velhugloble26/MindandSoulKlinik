@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description:
     "Gentle reflections and practical insights for emotional wellbeing, relationships, and self-understanding.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {

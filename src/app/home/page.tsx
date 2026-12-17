@@ -18,8 +18,9 @@ import FrequentlyAskedQuestions from "@/components/ui/FrequentlyAskedQuestions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Helping You Reclaim Your Inner Harmony",
-  description: "Individual, career, family and relationship counselling with Kiran  Khullar at Mind and Soul Klinik.",
+  title: "Therapy & Counselling in New Delhi",
+  description:
+    "Individual and couples therapy in New Delhi with Kiran Khullar, including Cognitive Hypnotic Psychotherapy. Ask about online or in-person appointments.",
   alternates: { canonical: "/" },
 };
 
@@ -29,7 +30,9 @@ export default async function HomePage() {
 
   const getServices = async () => {
     try {
-      const response = await axios.get(`${SITE.url}${SERVICE_API.GET_ALL}`);
+      const response = await axios.get(
+        `${SITE.apiBaseUrl}${SERVICE_API.GET_ALL}`,
+      );
       services = (response.data.data || []).map((s: any) => ({ id: String(s._id), title: s.title, tone: s.tone, description: s.description, points: s.points || [] }));
     } catch (error: any) {
       console.error(error.response?.data?.message || error.message);
@@ -37,7 +40,10 @@ export default async function HomePage() {
   };
   const getLatestBlogs = async () => {
     try {
-      const response = await axios.get(`${SITE.url}${BLOG_API.GET_ALL}`, { params: { limit: 3 } });
+      const response = await axios.get(
+        `${SITE.apiBaseUrl}${BLOG_API.GET_ALL}`,
+        { params: { limit: 3 } },
+      );
       blogs = response.data.data || [];
     } catch (error: any) {
       console.error(error.response?.data?.message || error.message);
@@ -54,6 +60,12 @@ export default async function HomePage() {
     telephone: SITE.phone,
     email: SITE.email,
     url: SITE.url,
+    description:
+      "Therapy and counselling services in New Delhi, including individual therapy, couples therapy and Cognitive Hypnotic Psychotherapy.",
+    areaServed: {
+      "@type": "City",
+      name: "New Delhi",
+    },
   };
 
   return (

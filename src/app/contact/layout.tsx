@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Mind And Soul Klinic",
+  title: "Contact the Clinic in New Delhi",
   description:
     "Contact therapist Kiran Khullar at Mind And Soul Klinic in New Delhi, or send an enquiry about therapy and consultation sessions.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactLayout({

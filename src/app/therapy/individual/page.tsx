@@ -10,9 +10,10 @@ import {
   MotionReveal,
 } from "@/components/ui/Motion";
 export const metadata: Metadata = {
-  title: "Individual Therapy",
+  title: "Individual Therapy in New Delhi",
   description:
-    "Individual therapy at Mind And Soul Klinic offers a private, compassionate space to understand your thoughts, emotions and patterns, with therapist Kiran Khullar in New Delhi, India.",
+    "Explore individual therapy and one-to-one counselling with Kiran Khullar at Mind And Soul Klinic in New Delhi. Online and in-person appointments are available.",
+  alternates: { canonical: "/therapy/individual" },
 };
 
 const INDIVIDUAL_IMG =
@@ -106,7 +107,7 @@ export default function IndividualTherapyPage() {
           <div>
             <MotionText>
               <h1 className="text-headline-lg mb-6 ui-heading">
-                A space to understand yourself.
+                Individual Therapy and Counselling in New Delhi
               </h1>
             </MotionText>
             <MotionStagger
@@ -115,7 +116,8 @@ export default function IndividualTherapyPage() {
             >
               <MotionItem>
                 <p>
-                  Individual therapy at Mind And Soul Klinic offers you a private,
+                  Individual therapy and counselling at Mind And Soul Klinic
+                  offer you a private,
                   confidential space to explore what is happening in your
                   life—without judgement, pressure or advice you didn't ask for.
                 </p>
@@ -125,6 +127,12 @@ export default function IndividualTherapyPage() {
                   We work together to understand your thoughts, feelings,
                   patterns and experiences—so that you can move forward with
                   more clarity, confidence and emotional freedom.
+                </p>
+              </MotionItem>
+              <MotionItem>
+                <p>
+                  Mind And Soul Klinic is based in New Delhi. Online and
+                  in-person appointment options are shown when you book.
                 </p>
               </MotionItem>
             </MotionStagger>
@@ -141,7 +149,7 @@ export default function IndividualTherapyPage() {
             <div className="aspect-[4/5] rounded-xl overflow-hidden surface-sand group">
               <Image
                 src={INDIVIDUAL_IMG}
-                alt="A calm, welcoming individual therapy session"
+                alt="A calm, welcoming individual therapy and counselling space"
                 width={1600}
                 height={900}
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.15]"

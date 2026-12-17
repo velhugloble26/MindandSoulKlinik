@@ -19,6 +19,10 @@ const faqs = [
         q: "How do I know if I need therapy?",
         a: "If you find yourself feeling overwhelmed, experiencing prolonged sadness, struggling with relationships, or unable to cope with daily life, therapy can be beneficial. It's also helpful for those seeking personal growth or a deeper understanding of themselves.",
       },
+      {
+        q: "Do you offer couples or marriage counselling?",
+        a: "Mind And Soul Klinic offers couples therapy for partners who want to explore communication difficulties, trust concerns, recurring conflict or emotional distance.",
+      },
     ],
   },
   {
@@ -27,6 +31,10 @@ const faqs = [
       {
         q: "What should I expect in the first session?",
         a: "The first session is primarily about getting to know each other. Your therapist will ask questions about your history, current concerns, and goals for therapy. It's also an opportunity for you to ask questions and see if you feel comfortable with their approach.",
+      },
+      {
+        q: "Are online and in-person sessions available?",
+        a: "The booking page shows current online and clinic-only appointment options and available times. Please review those options when choosing a session.",
       },
     ],
   },
@@ -43,8 +51,8 @@ const faqs = [
     category: "Practical Questions",
     items: [
       {
-        q: "What are your fees and do you accept insurance?",
-        a: "Our standard fee is discussed during the initial consultation. We do not bill insurance directly, but we can provide a receipt for you to claim reimbursement depending on your insurance benefits.",
+        q: "Where can I check session fees, and do you accept insurance?",
+        a: "Current session and package fees are shown in the booking flow for the option you select before you confirm payment. Mind And Soul Klinic does not bill insurance directly; check with your insurer about any reimbursement.",
       },
     ],
   },

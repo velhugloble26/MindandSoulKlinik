@@ -8,6 +8,7 @@ import { Gallery } from "@/schema/schema";
 export const metadata: Metadata = {
   title: "Gallery",
   description: "Moments, spaces, and programmes from the Mind And Soul Klinic community.",
+  alternates: { canonical: "/gallery" },
 };
 type GalleryItem = {
   _id: string;

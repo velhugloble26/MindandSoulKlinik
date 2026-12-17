@@ -13,7 +13,9 @@ export default function Hero() {
     <section className="hero-glow hero-background section !pb-28">
       <div className="container-site hero-copy">
         <Reveal direction="left" className="story-editorial-copy">
-          <h1 className="story-editorial-title">Helping You Reclaim Your Inner Harmony</h1>
+          <h1 className="story-editorial-title">
+            Therapy and Counselling for Greater Self-Understanding
+          </h1>
           <p>Is this problem actually real or is it just a part of my map?</p>
           <p>And what exactly is this map?</p>
           <p>

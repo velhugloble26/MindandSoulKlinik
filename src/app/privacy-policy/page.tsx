@@ -1,13 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import LegalContentsSidebar from "@/components/ui/LegalContentsSidebar";
-
-export const metadata: Metadata = {
-  title: "Privacy Policy | Mind And Soul Klinic",
-  description:
-    "Your privacy matters. Learn what information Mind And Soul Klinic collects, how we use it, and how we protect your confidentiality.",
-};
 
 const sections = [
   {

@@ -10,9 +10,10 @@ import {
 } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
-  title: "Couples Therapy",
+  title: "Couples Counselling in New Delhi",
   description:
-    "Couples therapy at Mind And Soul Klinic — not about deciding who is right, but about understanding each other more deeply and building a healthier relationship.",
+    "Couples and marriage counselling in New Delhi with Kiran Khullar. Explore communication, trust and relationship patterns in a supportive space.",
+  alternates: { canonical: "/therapy/couples" },
 };
 
 const challenges = [
@@ -102,7 +103,7 @@ export default function CouplesTherapyPage() {
         <MotionSection className="section-pad pt-section pb-section max-w-[1440px] mx-auto text-center">
           <MotionText>
             <h1 className="text-headline-lg mb-6 max-w-3xl mx-auto ui-heading">
-              A healthier relationship begins with understanding.
+              Couples Therapy and Marriage Counselling
             </h1>
           </MotionText>
           <MotionStagger
@@ -111,7 +112,8 @@ export default function CouplesTherapyPage() {
           >
             <MotionItem>
               <p>
-                Couples therapy at Mind And Soul Klinic is not about deciding who is right
+                Couples therapy and relationship counselling at Mind And Soul
+                Klinic are not about deciding who is right
                 or wrong. It is about creating a space where both partners can
                 be heard, understood and can begin to understand each other more
                 clearly.
@@ -122,6 +124,12 @@ export default function CouplesTherapyPage() {
                 Many couples come to therapy not because they have stopped
                 caring, but because they have lost the ability to communicate
                 what they feel, need or want.
+              </p>
+            </MotionItem>
+            <MotionItem>
+              <p>
+                Mind And Soul Klinic is based in New Delhi. Online and
+                in-person appointment options are shown when you book.
               </p>
             </MotionItem>
           </MotionStagger>

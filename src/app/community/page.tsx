@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Community & NGO Programmes",
   description:
     "We extend our practice beyond the therapy room, collaborating with communities and NGOs to create safe spaces where transformative dialogue can begin.",
+  alternates: { canonical: "/community" },
 };
 
 const HERO_IMG =
