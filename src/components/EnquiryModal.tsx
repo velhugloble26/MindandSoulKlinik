@@ -3,7 +3,7 @@
 import { CREATE_QUOTE_CONTACTS } from "@/utils/api";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { IoClose } from "react-icons/io5";
 
@@ -46,11 +46,13 @@ function lockPageScroll(lenis: ReturnType<typeof useLenis>) {
 
 export default function EnquiryModal() {
   const pathname = usePathname();
+  const router = useRouter();
   const lenis = useLenis();
-  const [open, setOpen] = useState(() => !pathname.startsWith("/admin"));
+  const [open, setOpen] = useState(
+    () => !pathname.startsWith("/admin") && pathname !== "/thank-you",
+  );
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const submitting = useRef(false);
 
@@ -93,7 +95,6 @@ export default function EnquiryModal() {
     if (submitting.current || !validate()) return;
     submitting.current = true;
     setLoading(true);
-    setSuccess("");
     setErrors({});
     try {
       const payloadBody = {
@@ -116,9 +117,8 @@ export default function EnquiryModal() {
           : payload?.message;
         throw new Error(detail || "Unable to send your enquiry.");
       }
-      setForm(initialForm);
-      setSuccess("Thank you. Your session request has been sent successfully.");
-      window.setTimeout(() => setOpen(false), 1000);
+      setOpen(false);
+      router.replace("/thank-you");
     } catch (error) {
       setErrors({
         submit:
@@ -132,7 +132,8 @@ export default function EnquiryModal() {
     }
   }
 
-  if (!open || pathname.startsWith("/admin")) return null;
+  if (!open || pathname.startsWith("/admin") || pathname === "/thank-you")
+    return null;
   return (
     <div
       className="enquiry-modal-backdrop fixed inset-0 z-[100] grid place-items-center p-3 sm:p-6"
@@ -252,24 +253,12 @@ export default function EnquiryModal() {
               {errors.submit}
             </div>
           )}
-          {success && (
-            <div
-              role="status"
-              className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
-            >
-              {success}
-            </div>
-          )}
           <button
             type="submit"
-            disabled={loading || Boolean(success)}
+            disabled={loading}
             className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading
-              ? "Sending..."
-              : success
-                ? "Sent successfully"
-                : "Request a Session"}
+            {loading ? "Sending..." : "Request a Session"}
           </button>
         </form>
       </section>

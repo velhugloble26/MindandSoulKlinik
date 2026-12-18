@@ -3,7 +3,7 @@
 import { CREATE_QUOTE_CONTACTS } from "@/utils/api";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import {
@@ -55,6 +55,7 @@ export default function ConversationPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const submitting = useRef(false);
   const router = useRouter();
 
   const handleChange = (field: keyof typeof initialForm, value: string) => {
@@ -63,7 +64,8 @@ export default function ConversationPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (loading) return;
+    if (submitting.current) return;
+    submitting.current = true;
     setLoading(true);
     setError("");
     setSuccess("");
@@ -94,12 +96,13 @@ export default function ConversationPage() {
 
       setSuccess("Thank you. Your session request has been sent successfully.");
       setForm(initialForm);
-      router.replace("/book-session");
+      router.replace("/thank-you");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to send your enquiry.",
       );
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   };
