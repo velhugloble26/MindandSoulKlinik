@@ -82,6 +82,18 @@ export default function RootLayout({
       className={`${ebGaramond.variable} ${montserrat.variable} scroll-smooth`}
     >
       <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18572822696"
+          strategy="beforeInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18572822696');
+          `}
+        </Script>
         {/* Material Symbols icon font */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
